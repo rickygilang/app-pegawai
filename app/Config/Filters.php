@@ -34,6 +34,8 @@ class Filters extends BaseFilters
         'forcehttps'    => ForceHTTPS::class,
         'pagecache'     => PageCache::class,
         'performance'   => PerformanceMetrics::class,
+        'session'       => \App\Filters\SessionFilter::class,
+        'token'         => \App\Filters\TokenFilter::class,
     ];
 
     /**

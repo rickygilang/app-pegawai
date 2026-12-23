@@ -13,3 +13,22 @@
  *
  * @see: https://codeigniter.com/user_guide/extending/common.html
  */
+
+use CodeIgniter\HTTP\ResponseInterface;
+
+// Format respons JSOn yang sama untuk semua API
+function api_response(int $code, string $message, $data = null, array $errors = []): ResponseInterface
+{
+    return service('response')->setStatusCode($code)->setJSON([
+        'status'    => $code < 400,
+        'message'   => $message,
+        'data'      => $data,
+        'errors'    => (object) $errors,
+    ]);
+}
+
+// URL aset lokal + versi dari waktu file terakhir diubah
+function asset(string $path): string
+{
+    return base_url("assets/{$path}") . '?v=' . filemtime(FCPATH . "assets/{$path}");
+}
