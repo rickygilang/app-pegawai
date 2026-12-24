@@ -27,7 +27,7 @@ function api_response(int $code, string $message, $data = null, array $errors = 
     ]);
 }
 
-// URL aset lokal + versi dari waktu file terakhir diubah
+// URL aset lokal + versi dari waktu file terakhir diubah .../api.js?v=1798040486
 function asset(string $path): string
 {
     return base_url("assets/{$path}") . '?v=' . filemtime(FCPATH . "assets/{$path}");

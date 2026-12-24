@@ -5,7 +5,7 @@ $('#form-login').on('submit', function (event) {
     const $button = $form.find('button');
 
     clearErrors($form);
-    $button.prop('disabled', true); // cegah double click
+    $button.prop('disabled', true); // cegah double click, add property disabled ke tombol
 
     const request = api('POST', 'login', {
         username: $('#username').val(),

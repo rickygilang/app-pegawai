@@ -14,7 +14,7 @@
 
         <div id="alert" class="alert alert-danger d-none"></div>
 
-        <form id="form-login" class="card card-body" novalidate>
+        <form id="form-login" class="card card-body" novalidate> <!-- novalidate mematikan validasi browser, sehingga pesan dari controller yang tampil -->
             <div class="mb-3">
                 <label class="form-label" for="username">Username</label>
                 <input type="text" class="form-control" id="username" name="username" autocomplete="username" autofocus>

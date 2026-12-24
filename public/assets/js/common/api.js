@@ -21,7 +21,7 @@ function api(method, url, data)
         options.data = JSON.stringify(data); // jadi body JSON
     }
 
-    const request = $.ajax(options);
+    const request = $.ajax(options); // kirim request
 
     // token habis atau tidak valid
     request.fail(function (xhr) {
@@ -48,7 +48,7 @@ function showErrors($form, errors) {
         const $input = $form.find('[name="' + field + '"]');
 
         $input.addClass('is-invalid');
-        $input.siblings('.invalid-feedback').text(message);
+        $input.siblings('.invalid-feedback').text(message); // siblings() berarti elemen yang sejajar
     });
 }
 
