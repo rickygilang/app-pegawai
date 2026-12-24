@@ -4,6 +4,7 @@ namespace App\Controllers\Employee\Report;
 
 use App\Controllers\BaseController;
 use App\Models\Employee\EmployeeModel;
+use App\Models\Departemen\DepartemenModel;
 
 class EmployeeReport extends BaseController
 {
@@ -46,6 +47,18 @@ class EmployeeReport extends BaseController
             'page'       => $model->pager->getCurrentPage(),
             'total_page' => $model->pager->getPageCount(),
             'total'      => $model->pager->getTotal(),
+        ]);
+    }
+
+    // rekap jumlah pegawai untuk chart
+    public function summary()
+    {
+        $employeeModel   = new EmployeeModel();
+        $departemenModel = new DepartemenModel();
+
+        return api_response(200, 'Rekap pegawai', [
+            'gender'     => $employeeModel->getJumlahGender(),
+            'departemen' => $departemenModel->getJumlahPegawai(),
         ]);
     }
 }

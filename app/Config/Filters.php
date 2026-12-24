@@ -36,6 +36,7 @@ class Filters extends BaseFilters
         'performance'   => PerformanceMetrics::class,
         'session'       => \App\Filters\SessionFilter::class,
         'token'         => \App\Filters\TokenFilter::class,
+        'manager'       => \App\Filters\ManagerFilter::class,
     ];
 
     /**

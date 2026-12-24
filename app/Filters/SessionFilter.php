@@ -20,6 +20,8 @@ class SessionFilter implements FilterInterface
 
             return redirect()->to('/login');
         }
+
+        TokenFilter::$user = $user; // dipakai ManagerFilter
     }
 
     public function after(RequestInterface $request, ResponseInterface $response, $arguments = null)

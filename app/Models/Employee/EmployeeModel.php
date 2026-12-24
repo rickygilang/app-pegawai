@@ -43,8 +43,7 @@ class EmployeeModel extends Model
     {
         $this->where('active', 1)->update($id, ['active' => 0]);
 
-        // 0 baris berubah = pegawai tidak ada atau sudah dihapus
-        return $this->db->affectedRows() > 0;
+        return $this->db->affectedRows() > 0; // 0 baris berubah = pegawai tidak ada atau sudah dihapus
     }
 
     // satu pegawai aktif, null jika tidak ada
@@ -53,5 +52,33 @@ class EmployeeModel extends Model
         return $this->select('id, name, gender, jabatanid, address, keahlian')
             ->where('active', 1)
             ->find($id);
+    }
+
+    // jumlah pegawai aktif per gender
+    public function getJumlahGender(): array
+    {
+        return $this->select('gender, COUNT(id) as jumlah')
+            ->where('active', 1)
+            ->groupBy('gender')
+            ->orderBy('gender')
+            ->findAll();
+    }
+
+    // semua pegawai aktif di satu departemen
+    public function getByDepartemen(int $departemenId): array
+    {
+        return $this->select('
+            pegawai.id,
+            pegawai.name,
+            jabatan.name as jabatan,
+            jabatan.iskepaladepartement,
+            departemen.name as departemen
+        ')
+            ->join('jabatan', 'jabatan.id = pegawai.jabatanid')
+            ->join('departemen', 'departemen.id = jabatan.departemenid')
+            ->where('jabatan.departemenid', $departemenId)
+            ->where('pegawai.active', 1)
+            ->orderBy('pegawai.name')
+            ->findAll();
     }
 }
