@@ -28,6 +28,7 @@ $routes->post('api/login', 'Auth\Action\AuthAction::login');
 // API yang wajib Bearer Token
 $routes->group('api', ['filter' => 'token'], function ($routes) {
     $routes->post('logout', 'Auth\Action\AuthAction::logout');
+    $routes->get('dashboard', 'Dashboard\Report\DashboardReport::summary');
     $routes->get('pegawai', 'Employee\Report\EmployeeReport::lists');
     $routes->get('pegawai/summary', 'Employee\Report\EmployeeReport::summary');
     $routes->get('pegawai/dropdown', 'Employee\Data\EmployeeData::getDropdown');
