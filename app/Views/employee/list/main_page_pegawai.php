@@ -1,6 +1,8 @@
 <?= $this->extend('layout/main') ?>
 
-<?= $this->section('title') ?> Daftar Pegawai <?= $this->endSection() ?>
+<?= $this->section('title') ?>
+Daftar Pegawai
+<?= $this->endSection() ?>
 
 <?=  $this->section('content') ?>
 <h1 class="h4 mb-3">Daftar Pegawai</h1>

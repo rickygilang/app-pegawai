@@ -46,4 +46,12 @@ class EmployeeModel extends Model
         // 0 baris berubah = pegawai tidak ada atau sudah dihapus
         return $this->db->affectedRows() > 0;
     }
+
+    // satu pegawai aktif, null jika tidak ada
+    public function getById(int $id): ?array
+    {
+        return $this->select('id, name, gender, jabatanid, address, keahlian')
+            ->where('active', 1)
+            ->find($id);
+    }
 }
