@@ -1,69 +1,118 @@
-# CodeIgniter 4 Application Starter
+# Aplikasi Data Pegawai
 
-## What is CodeIgniter?
+Technical test HRIS Specialist: data pegawai, struktur organisasi, dan dashboard kuis.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+- **Backend:** PHP 8.2, CodeIgniter 4, MySQL
+- **Frontend:** Bootstrap 5, jQuery, Chart.js, OrgChart (semua disimpan lokal, tanpa CDN)
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+## Cara Menjalankan
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+Kebutuhan: PHP 8.2 (ekstensi `intl`, `mbstring`, `mysqli`), Composer, dan MySQL.
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+1. Pasang library PHP dan buat file `.env`:
 
-## Installation & updates
+   ```bash
+   composer install
+   cp env.example .env
+   ```
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+2. Buat database `hris_wismilak`, lalu sesuaikan username dan password MySQL di `.env`.
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+3. Isi database, pilih salah satu cara:
 
-## Setup
+   **Cara A: Migration dan Seeder**
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+   ```bash
+   php spark migrate
+   php spark db:seed HrisSeeder
+   php spark db:seed UserTestingSeeder
+   ```
 
-## Important Change with index.php
+   **Cara B:** import `database/hris_wismilak.sql` lewat phpMyAdmin.
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+4. Jalankan aplikasi, lalu buka http://localhost:8080
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+   ```bash
+   php spark serve
+   ```
 
-**Please** read the user guide for a better explanation of how CI4 works!
+## Akun
 
-## Repository Management
+Semua password: `123456`
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+| Username | Jabatan |
+|---|---|
+| Nadia | Manager HR |
+| Joni | Manager IT |
+| Irfan | Manager FACTORY |
+| Ayu | Manager AUDIT |
+| Basuki | Manager SALES |
+| Agus | Manager SUPPORT |
+| Bayu | Manager PRODUCTION |
+| Dani | Supervisor HR (akun tambahan untuk menguji hak akses) |
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+## Database
 
-## Server Requirements
+| Pengaturan | Nilai |
+|---|---|
+| Host | `localhost` |
+| Port | `3306` |
+| Database | `hris_wismilak` |
+| Username | `root` |
+| Password | (kosong) |
 
-PHP version 8.2 or higher is required, with the following extensions installed:
+## Halaman
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+| URL | Isi | Akses |
+|---|---|---|
+| `/login` | Login | Semua |
+| `/dashboard` | Rekap kuis dan keahlian | Sudah login |
+| `/pegawai` | Daftar, pencarian, hapus | Sudah login |
+| `/pegawai/form` | Tambah pegawai, `?id=5` untuk ubah | Sudah login |
+| `/pegawai/chart` | Chart gender dan departemen | Sudah login |
+| `/struktur-organisasi` | Bagan Manager dan bawahannya | Manager |
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
+## REST API
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+Selain login, semua endpoint wajib memakai header `Authorization: Bearer <token>`.
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+| Method | Endpoint | Fungsi |
+|---|---|---|
+| POST | `/api/login` | Login dan mendapatkan token |
+| POST | `/api/logout` | Logout dan menghapus token |
+| GET | `/api/pegawai` | Daftar pegawai (`search`, `gender`, `page`) |
+| GET | `/api/pegawai/{id}` | Data satu pegawai |
+| GET | `/api/pegawai/dropdown` | Pilihan jabatan dan keahlian |
+| GET | `/api/pegawai/summary` | Data chart |
+| POST | `/api/pegawai` | Tambah pegawai |
+| PUT | `/api/pegawai/{id}` | Ubah pegawai |
+| DELETE | `/api/pegawai/{id}` | Hapus pegawai (soft delete) |
+| GET | `/api/dashboard` | Data dashboard |
+| GET | `/api/organisasi` | Data struktur organisasi (Manager) |
+
+Format respons semua endpoint:
+
+```json
+{ "status": true, "message": "...", "data": {}, "errors": {} }
+```
+
+Kode HTTP: 200 berhasil, 201 data dibuat, 400 format salah, 401 belum login, 403 tidak punya akses, 404 tidak ditemukan, 422 validasi gagal, 500 kesalahan server.
+
+## Struktur Folder
+
+```
+app/Controllers/{Modul}/Action   login, logout, tambah, ubah, hapus
+app/Controllers/{Modul}/Data     ambil data untuk form dan bagan
+app/Controllers/{Modul}/Report   daftar dan rekap
+app/Models                       semua query database
+app/Filters                      cek login, token, dan Manager
+public/assets/js                 JavaScript per halaman
+public/assets/vendor             library lokal
+```
+
+## Asumsi
+
+- Bawahan Manager adalah semua pegawai aktif di departemennya, selain Manager.
+- Struktur organisasi disusun per tingkat jabatan, karena data tidak menyimpan atasan langsung tiap pegawai.
+- Jawaban dianggap benar jika semua ID-nya sama persis dengan kunci. Nilai = jawaban benar / jumlah pertanyaan x 100.
+- Pada dashboard, pengguna selain Manager hanya melihat datanya sendiri.
